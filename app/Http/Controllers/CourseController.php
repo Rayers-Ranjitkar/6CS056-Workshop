@@ -27,10 +27,11 @@ class CourseController extends Controller
 
     public function store(Request $request)
     {
-        // Create a course belonging to the logged-in user.
-        $course = $request->user()->courses()->create(
-            $request->validate($this->rules())
-        );
+        // Validate the submitted course data.
+        $validated = $request->validate($this->rules());
+
+        // Create a course belonging to the authenticated user.
+        $course = $request->user()->courses()->create($validated);
 
         return redirect()
             ->route('courses.index')
@@ -39,43 +40,50 @@ class CourseController extends Controller
 
     public function show(Course $course)
     {
+        // Only the course owner or admin can view this course.
         Gate::authorize('manage-course', $course);
 
-        return view('courses.show', compact('course'));
+        return view('course.detail', [
+            'course' => $course,
+        ]);
     }
 
     public function edit(Course $course)
     {
+        // Only the course owner or admin can access the edit form.
         Gate::authorize('manage-course', $course);
 
-        return view('courses.edit', compact('course'));
+        return view('course.edit', [
+            'course' => $course,
+        ]);
     }
 
     public function update(Request $request, Course $course)
     {
+        // Check authorization before updating the course.
         Gate::authorize('manage-course', $course);
 
-        // Keep your existing Workshop 2 validation rules.
-        $validated = $request->validate([
-            // Your existing course validation rules
-        ]);
+        // Validate the submitted data.
+        $validated = $request->validate($this->rules());
 
+        // Update the existing course.
         $course->update($validated);
 
         return redirect()
-            ->route('courses.index')
-            ->with('success', 'Course updated successfully.');
+            ->route('courses.show', $course)
+            ->with('success', 'Course updated successfully!');
     }
 
     public function destroy(Course $course)
     {
+        // Check authorization before deleting the course.
         Gate::authorize('manage-course', $course);
 
         $course->delete();
 
         return redirect()
             ->route('courses.index')
-            ->with('success', 'Course deleted successfully.');
+            ->with('success', 'Course deleted successfully!');
     }
 
     private function rules(): array

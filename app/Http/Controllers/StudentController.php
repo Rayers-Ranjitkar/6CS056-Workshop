@@ -10,8 +10,46 @@ class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        // return view('student.list', [   
+        //     'students' => Student::all(),
+        // ]);
+        return view('student.list'); //as we want to retrieve only a limited number of students per request so replaced all returning functions
+    }
+
+    // Added in workshop5 (pagination)
+        public function data(Request $request)
+    {
+        $search = $request->query('search', '');
+
+        $page = max(1, (int) $request->query('page', 1)); //
+
+        $pageSize = 10; //max 10 students
+
+        $query = Student::query(); //preparing query
+
+        if ($search !== '') {
+
+            $query->where('name', 'like', '%' . $search . '%');
+
+        }
+
+        $total = $query->count();
+
+        $lastPage = max(1, (int) ceil($total / $pageSize)); // //total student / students per page
+
+        $page = min($page, $lastPage); //
+
+        $students = $query
+            ->latest()
+            ->orderByDesc('id')
+            ->skip(($page - 1) * $pageSize) //skip() means ignore a particular number of records from the beginning of the query result.
+            ->take($pageSize) //take() means retrieve a maximum number of records.
+            ->get();
+
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage
         ]);
     }
 

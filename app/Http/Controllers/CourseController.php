@@ -20,6 +20,25 @@ class CourseController extends Controller
         return view('course.list', compact('courses'));
     }
 
+    public function search(Request $request)
+    {
+        $search = $request->query('search', ''); // get the value of search = /courses/search?search=laravel , makes $search = laravel and second value " " is default value if nothing is provided
+
+        $user = $request->user(); //admin or normal user? This retrieves the currently logged-in user's information and stores it inside the $user variable. //Laravel returns the currently logged-in user as an object of the User class, user class which is defined in user.php so, Since $user is an object of this User class, it can access the methods defined inside that class. so $user->courses(); this calls  courses() method form the user class
+
+        $query = $user->is_admin
+            ? Course::query() // All courses // This creates an Eloquent Query Builder for the courses table. // SELECT * FROM Course (this table bata select all) // ClassName::methodName(); // query() = method inside where this is returned SELECT * FROm
+            : $user->courses();// Own courses only //SELECT * FROM courses WHERE user_id = 5 // ans of this is above: how does $user have the method courses() to call , because it is the object of user.php class as Laravel returns the currently logged-in user as an object of the User class in this line:  $user = $request->user(); 
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%'); //WHERE name LIKE '%Laravel%'
+        }
+
+        $courses = $query->latest()->get(); //runs the query
+
+        return response()->json($courses); //returning a JSON data, previous we returned courses -> return view('course.list', compact('courses'));
+    }
+
     public function create()
     {
         return view('course.create');

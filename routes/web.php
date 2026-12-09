@@ -29,7 +29,19 @@ Route::middleware('guest')->group(function () {
 // Routes accessible only to authenticated users
 Route::middleware('auth')->group(function () {
 
+    // Placing it before rources because "search" may be treated as a course ID.
+    Route::get(
+        'courses/search',
+        [CourseController::class, 'search']
+    )->name('courses.search');
+
     Route::resource('courses', CourseController::class);
+
+    //added this workshop5
+        Route::get(
+        '/students/data',
+        [StudentController::class, 'data']
+    )->name('students.data');
 
     Route::resource('students', StudentController::class);
 

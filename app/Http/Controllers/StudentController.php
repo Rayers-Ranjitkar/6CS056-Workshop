@@ -86,7 +86,7 @@ class StudentController extends Controller
     public function update(Request $request, Student $student)
     {
         $student->update(
-            $request->validate($this->rules($student))
+            $request->validate($this->rules($student) )
         );
 
         return redirect()

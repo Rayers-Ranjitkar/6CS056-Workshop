@@ -1,79 +1,72 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Register</title>
-</head>
-<body>
+<x-layouts.app title="Register">
 
-    <h1>Register</h1>
+    <div class="flex flex-1 items-center justify-center">
 
-    @if ($errors->any())
-        <div style="color: red;">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
+        <div class="w-full max-w-md bg-white border border-gray-200
+                    rounded-lg shadow-sm p-6">
+
+            <h1 class="text-2xl font-bold mb-6">
+                Register
+            </h1>
+
+            @if ($errors->any())
+                <div class="mb-4 text-red-600 text-sm">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('register.submit') }}" method="POST">
+
+                @csrf
+
+                <x-form-input
+                    name="name"
+                    label="Name"
+                    required
+                />
+
+                <x-form-input
+                    name="email"
+                    label="Email"
+                    type="email"
+                    required
+                />
+
+                <x-form-input
+                    name="password"
+                    label="Password"
+                    type="password"
+                    required
+                />
+
+                <x-form-input
+                    name="password_confirmation"
+                    label="Confirm Password"
+                    type="password"
+                    required
+                />
+
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white px-4 py-2
+                               rounded-md hover:bg-blue-700 cursor-pointer">
+                    Register
+                </button>
+
+            </form>
+
+            <p class="mt-4 text-sm text-center text-gray-600">
+                Already have an account?
+
+                <a href="{{ route('login') }}"
+                   class="text-blue-600 hover:underline">
+                    Login
+                </a>
+            </p>
+
         </div>
-    @endif
 
-    <form action="{{ route('register.submit') }}" method="POST">
+    </div>
 
-        @csrf
-
-        <div>
-            <label>Name:</label>
-            <input
-                type="text"
-                name="name"
-                value="{{ old('name') }}"
-                required
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label>Email:</label>
-            <input
-                type="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label>Password:</label>
-            <input
-                type="password"
-                name="password"
-                required
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label>Confirm Password:</label>
-            <input
-                type="password"
-                name="password_confirmation"
-                required
-            >
-        </div>
-
-        <br>
-
-        <button type="submit">Register</button>
-
-    </form>
-
-    <p>
-        Already have an account?
-        <a href="{{ route('login') }}">Login</a>
-    </p>
-
-</body>
-</html>
+</x-layouts.app>

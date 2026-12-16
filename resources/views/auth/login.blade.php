@@ -1,56 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Login</title>
-</head>
-<body>
+<x-layouts.app title="Login">
 
-    <h1>Login</h1>
+    <div class="flex flex-1 items-center justify-center">
 
-    @if ($errors->any())
-        <div style="color: red;">
-            @foreach ($errors->all() as $error)
-                <p>{{ $error }}</p>
-            @endforeach
+        <div class="w-full max-w-md bg-white border border-gray-200
+                    rounded-lg shadow-sm p-6">
+
+            <h1 class="text-2xl font-bold mb-6">
+                Login
+            </h1>
+
+            @if ($errors->any())
+                <div class="mb-4 text-red-600 text-sm">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
+
+            <form action="{{ route('login.submit') }}" method="POST">
+
+                @csrf
+
+                <x-form-input
+                    name="email"
+                    label="Email"
+                    type="email"
+                    required
+                />
+
+                <x-form-input
+                    name="password"
+                    label="Password"
+                    type="password"
+                    required
+                />
+
+                <button type="submit"
+                        class="w-full bg-blue-600 text-white px-4 py-2
+                               rounded-md hover:bg-blue-700 cursor-pointer">
+                    Login
+                </button>
+
+            </form>
+
+            <p class="mt-4 text-sm text-center text-gray-600">
+                Don't have an account?
+
+                <a href="{{ route('register') }}"
+                   class="text-blue-600 hover:underline">
+                    Register
+                </a>
+            </p>
+
         </div>
-    @endif
 
-    <form action="{{ route('login.submit') }}" method="POST">
+    </div>
 
-        @csrf
-
-        <div>
-            <label>Email:</label>
-            <input
-                type="email"
-                name="email"
-                value="{{ old('email') }}"
-                required
-            >
-        </div>
-
-        <br>
-
-        <div>
-            <label>Password:</label>
-            <input
-                type="password"
-                name="password"
-                required
-            >
-        </div>
-
-        <br>
-
-        <button type="submit">Login</button>
-
-    </form>
-
-    <p>
-        Don't have an account?
-        <a href="{{ route('register') }}">Register</a>
-    </p>
-
-</body>
-</html>
+</x-layouts.app>

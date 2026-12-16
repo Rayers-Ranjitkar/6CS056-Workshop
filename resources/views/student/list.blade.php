@@ -1,10 +1,23 @@
 <x-layouts.app title="Students">
 
-    <h1>Students</h1>
+    <div class="flex flex-col gap-4 mb-6
+                md:flex-row md:items-center md:justify-between">
 
-    <a href="{{ route('students.create') }}" class="btn">
-        Create Student
-    </a>
+        <div>
+            <h1 class="text-2xl font-bold">Students</h1>
+
+            <p class="text-gray-500 text-sm">
+                Manage your student records.
+            </p>
+        </div>
+
+        <a href="{{ route('students.create') }}"
+           class="bg-blue-600 text-white px-4 py-2 rounded-md
+                  hover:bg-blue-700">
+            Create Student
+        </a>
+
+    </div>
 
     <!-- Search Input -->
     <div class="form-group">
@@ -19,37 +32,55 @@
         <input
             type="search"
             id="student-search"
+            class="w-full md:max-w-sm border border-gray-300
+                   bg-white px-3 py-2 rounded-md
+                   focus:border-blue-500 focus:ring-2
+                   focus:ring-blue-200 focus:outline-none"
             placeholder="Search students..."
         >
 
     </div>
 
     <!-- Student Table -->
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
+    <div class="overflow-x-auto bg-white border
+                border-gray-200 rounded-lg shadow-sm">
+        <table class="w-full min-w-[600px] text-sm text-left
+                      [&_th]:px-4 [&_th]:py-3
+                      [&_td]:px-4 [&_td]:py-3
+                      [&_tbody_tr]:border-b
+                      [&_tbody_tr]:border-gray-200
+                      [&_tbody_tr:hover]:bg-gray-50
+                      [&_td:last-child]:whitespace-nowrap
+                      [&_td_a]:text-blue-600
+                      [&_td_a:hover]:underline">
+            <thead class="bg-gray-100 text-gray-700 font-semibold">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
 
-        <tbody id="student-table-body">
+            <tbody id="student-table-body">
 
-            {{-- Students will be loaded using Fetch API --}}
+                {{-- Students will be loaded using Fetch API --}}
 
-        </tbody>
-    </table>
+            </tbody>
+        </table>
+    </div>
 
     <!-- Pagination -->
-    <div id="student-pagination">
+    <div id="student-pagination"
+         class="flex flex-wrap items-center justify-center gap-4 mt-6">
 
         <button
             type="button"
             id="student-previous"
-            class="btn"
+            class="bg-blue-600 text-white px-4 py-2 rounded-md
+                   hover:bg-blue-700 cursor-pointer
+                   disabled:opacity-50 disabled:cursor-not-allowed"
             disabled
         >
             Previous
@@ -62,7 +93,9 @@
         <button
             type="button"
             id="student-next"
-            class="btn"
+            class="bg-blue-600 text-white px-4 py-2 rounded-md
+                   hover:bg-blue-700 cursor-pointer
+                   disabled:opacity-50 disabled:cursor-not-allowed"
             disabled
         >
             Next

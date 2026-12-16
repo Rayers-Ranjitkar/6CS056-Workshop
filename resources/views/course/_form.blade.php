@@ -36,7 +36,10 @@
 <div class="form-group">
     <label for="difficulty">Difficulty</label>
 
-    <select id="difficulty" name="difficulty">
+    <select id="difficulty" name="difficulty"
+        class="block w-full border border-gray-300 rounded-md
+               bg-white px-3 py-2 focus:border-blue-500
+               focus:ring-2 focus:ring-blue-200 focus:outline-none">
 
         @foreach(['Easy', 'Medium', 'Hard'] as $level)
             <option
@@ -54,7 +57,7 @@
     @enderror
 </div>
 
-<div class="form-group checkbox">
+<div class="mb-4 flex items-center gap-2">
 
     <input
         type="hidden"

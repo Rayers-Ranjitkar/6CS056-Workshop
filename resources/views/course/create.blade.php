@@ -1,22 +1,42 @@
 <x-layouts.app title="Create Course">
 
-    <h1>Create Course</h1>
+    <div class="w-full max-w-2xl mx-auto bg-white
+                border border-gray-200 rounded-lg
+                shadow-sm p-4 md:p-8">
 
-    <form action="{{ route('courses.store') }}"
-          method="POST">
-
-        @csrf
-
-        @include('course._form')
-
-        <button type="submit" class="btn">
+        <h1 class="text-2xl font-bold mb-6">
             Create Course
-        </button>
+        </h1>
 
-        <a href="{{ route('courses.index') }}">
-            Cancel
-        </a>
+        <form action="{{ route('courses.store') }}"
+              method="POST">
 
-    </form>
+            @csrf
+
+            @include('course._form')
+
+            <div class="flex flex-wrap gap-3 mt-6">
+
+                <button type="submit"
+                        class="bg-blue-600 text-white px-4 py-2
+                               rounded-md hover:bg-blue-700 cursor-pointer">
+
+                    Create Course
+
+                </button>
+
+                <a href="{{ route('courses.index') }}"
+                   class="bg-gray-200 text-gray-700 px-4 py-2
+                          rounded-md hover:bg-gray-300">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
 
 </x-layouts.app>
